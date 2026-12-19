@@ -25,19 +25,25 @@ customElements.define('page-content',
 
         evtDomainChange(evt) {
             const child = this.shadowRoot.querySelector('content-tablet');
+
             child.domain = evt.detail.domain;
-            this.evtContentTransit({detail: {transit: false}})
+            child.tool = evt.detail.tool ?? '';
+
+            this.evtContentTransit({detail: {transit: false}});
         }
 
         evtToolChange(evt) {
             const childMenu = this.shadowRoot.querySelector('content-menu');
-            childMenu.activeTool = evt.detail.tool
+
+            childMenu.activeTool = evt.detail.tool;
             childMenu.active = DOMA.TOOL;
 
             const childTablet = this.shadowRoot.querySelector('content-tablet');
-            childTablet.tool = evt.detail.tool;
-            this.evtContentTransit({detail: {transit: false}})
 
+            childTablet.domain = DOMA.TOOL;
+            childTablet.tool = evt.detail.tool;
+
+            this.evtContentTransit({detail: {transit: false}});
         }
 
         // 2. THE ONLY CHANGE: This method is now async.

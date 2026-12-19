@@ -1,5 +1,44 @@
 import {initDB} from './database.js';
 
+/**
+ * Atomically replaces the contents of multiple object stores.
+ *
+ * @param {Object<string, Array>} pack
+ * @returns {Promise<void>}
+ */
+export async function reload(pack) {
+
+    const db = await initDB();
+
+    return new Promise((resolve, reject) => {
+
+        const ts = db.transaction(
+            Object.keys(pack),
+            'readwrite'
+        );
+
+        ts.oncomplete = () => resolve();
+
+        ts.onabort = () => reject(
+            ts.error || new Error('Transaction aborted')
+        );
+
+        try {
+
+            Object.entries(pack).forEach(([store, records]) => {
+                const resource = ts.objectStore(store);
+                resource.clear();
+                records.forEach(record => resource.put(record));
+            });
+
+        } catch (error) {
+
+            ts.abort();
+            reject(error);
+        }
+    });
+}
+
 
 export default async function (store = 'item') {
 
@@ -25,9 +64,22 @@ export default async function (store = 'item') {
                 else proc = resource.getAll();
 
                 proc.onsuccess = () => {
-                    if (typeof parse === 'function') return resolve(parse(proc.result))
-                    return resolve(proc.result)
-                }
+
+                    console.log('[QUERY]', {
+                        store,
+                        operation: typeof parse === 'function'
+                            ? parse.name
+                            : parse,
+                        result: Array.isArray(proc.result)
+                            ? proc.result.length
+                            : proc.result
+                    });
+
+                    if (typeof parse === 'function')
+                        return resolve(parse(proc.result));
+
+                    return resolve(proc.result);
+                };
 
                 proc.onerror = (event) => reject(event.target.error);
 

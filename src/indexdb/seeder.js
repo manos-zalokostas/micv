@@ -1,31 +1,38 @@
-import {StoreItem, StoreAsset} from "./"
-import DATA, {C, D, S, T} from "/src/indexdb/_data";
+import Store from './store.js';
+
+const DATA_VERSION = 5;
+
 
 export default {
 
     async init() {
 
-        try {
+        const assets = await Store('asset');
 
-            console.log('PHASE 2: Checking database status...');
-            const items = await StoreItem.all();
+        const version = await assets.query('VERSION');
 
-            if (items.length > 0) return;
+        if (version?.value === DATA_VERSION) return;
 
-            console.log('PHASE 2: Database is empty. Seeding "item" and "asset" stores...');
+        return new Promise((resolve, reject) => {
 
-            await Promise.all(DATA.map(item => StoreItem.save(item)));
-            console.log(` > ${DATA.length} items saved.`);
+            const worker = new Worker(
+                new URL('./seeder.worker.js', import.meta.url),
+                {type: 'module'}
+            );
 
-            await Promise.all([
-                StoreAsset.save('T', T),
-                StoreAsset.save('C', C),
-                StoreAsset.save('D', D),
-                StoreAsset.save('S', S)
-            ]);
+            worker.onmessage = ({data}) => {
+                worker.terminate();
+                if (!data.success) return reject(new Error(data.error));
+                console.log(` > ${data.count} items persisted.`);
+                resolve();
+            };
 
-        } catch (error) {
-            console.error('PHASE 2: An error occurred during database seeding:', error);
-        }
+            worker.onerror = (error) => {
+                worker.terminate();
+                reject(new Error(error.message));
+            };
+
+            worker.postMessage(DATA_VERSION);
+        });
     }
-}
+};

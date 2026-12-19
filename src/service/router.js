@@ -1,33 +1,28 @@
 import {BASEPATH} from "/src/service/env";
-import DATA, {T} from "/src/indexdb/_data";
-
-const IDS = Object.values(DATA).map(o => o.id),
-    TOOLS = Object.values(T);
-
-const PATH = {
-    DOCU: 'document',
-    PROJ: 'project',
-    TOOL: 'tool',
-}
 
 export default function () {
-    const {pathname} = window.location;
 
-    // DOCUMENT
-    if (pathname === ["", BASEPATH, PATH.DOCU].join("/")) return true
+    const parts = window.location.pathname
+        .split("/")
+        .filter(Boolean);
 
-    const parts = pathname.split("/");
-    if (parts.length !== 4) return false;
+    const [base, type, id] = parts;
 
-    let [, , type, id] = parts;
+    if (base !== BASEPATH) return null;
 
-    // TOOL
-    if (PATH.TOOL === type && TOOLS.includes(id)) return !this.evtToolSelect({detail: {tool: id}})
+    if (type === 'document' && parts.length === 2) {
+        return {type: 'document'};
+    }
 
-    // WORK | STUDY
-    id = id.toUpperCase();
-    if (PATH.PROJ === type && IDS.includes(id)) return !this.evtProjectSelect({detail: {id}})
+    if (parts.length !== 3) return null;
 
+    if (type === 'project') {
+        return {type, id: id.toUpperCase()};
+    }
 
-    return false;
+    if (type === 'tool') {
+        return {type, id: decodeURIComponent(id)};
+    }
+
+    return null;
 }

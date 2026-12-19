@@ -1,6 +1,6 @@
 import {unsafeHTML} from "lit/directives/unsafe-html.js";
 import {html, css, LitElement} from 'lit';
-import {assets} from "./timeline_asset";
+import {Cache} from "/src/service/cache";
 import {SVGI} from "../service/svg-icon";
 import {theme} from "/src/service/theme";
 import {EVT} from "/src/service/env";
@@ -13,11 +13,18 @@ customElements.define('joi-timeline',
 
         static properties = {
             activeWork: {type: String},
-            activeComment: {type: Boolean, default: false}
+            activeComment: {type: Boolean, default: false},
+            assets: {state: true}
         };
 
         constructor() {
             super();
+            this.assets = [];
+        }
+
+        async connectedCallback() {
+            super.connectedCallback();
+            this.assets = await Cache.get('TIMELINE');
         }
 
 
@@ -36,7 +43,7 @@ customElements.define('joi-timeline',
 
                 <article>
                     <p>
-                        ${assets.map(
+                        ${this.assets.map(
                                 ([year, title, info, codes]) => html`
 
                                     <section>

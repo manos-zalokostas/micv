@@ -5,42 +5,49 @@ import {theme} from "/src/service/theme";
 import {SVGI} from "../service/svg-icon";
 import {css, html, LitElement} from 'lit';
 import store from "../indexdb/store";
+import {Cache} from "/src/service/cache";
+
 
 customElements.define('global-search',
 
     class GlobalSearch extends LitElement {
 
         #store = null;
-        asset = {
-            work: [],
-            tools: [],
-        }
 
         static properties = {
             active: {type: String},
             visible: {type: Boolean, default: false},
+            asset: {state: true}
         };
 
         constructor() {
             super();
+
             this.active = '';
+
+            this.asset = {
+                work: [],
+                tools: [],
+            };
         }
 
         async connectedCallback() {
             super.connectedCallback();
+
+            await Cache.ready();
 
             this.#store = await store(STORE.ITEM);
 
             const [work, tools] = await Promise.all([
                 this.#store.query(groupProjects),
                 this.#store.query(groupTools),
-            ])
+            ]);
 
             this.asset = {
                 list: ['work', 'skill'],
                 work,
                 tools,
-            }
+            };
         }
 
         search(evt) {

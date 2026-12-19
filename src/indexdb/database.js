@@ -12,7 +12,7 @@ const STORE_ITEM = 'item'; // Renamed for clarity
 const STORE_ASSET = 'asset'; // The name for our new store
 
 // A module-level variable to hold the database connection instance.
-let database;
+let connection;
 
 /**
  * Initializes and opens the database connection.
@@ -20,24 +20,22 @@ let database;
  */
 export function initDB() {
 
-    return new Promise((resolve, reject) => {
-        // If the connection is already open, resolve the promise with it immediately.
-        if (database) return resolve(database);
+    if (connection) return connection;
+
+    connection = new Promise((resolve, reject) => {
 
         console.log('Opening database connection...');
+
         const request = indexedDB.open(DB_NAME, DB_VERSION);
 
-        // This event handles errors during the connection process.
         request.onerror = (event) => {
-            console.error(`Database error: ${event.target.error}`);
-            reject(`Database error: ${event.target.error}`);
+            connection = null;
+            reject(event.target.error);
         };
 
-        // This event fires when the connection is successful.
         request.onsuccess = (event) => {
-            database = event.target.result; // Store the connection instance.
             console.log(`Database "${DB_NAME}" opened successfully to version ${DB_VERSION}.`);
-            resolve(database);
+            resolve(event.target.result);
         };
 
         /**
@@ -70,4 +68,6 @@ export function initDB() {
             console.log('Database upgrade complete.');
         };
     });
+
+    return connection;
 }

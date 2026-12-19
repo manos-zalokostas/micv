@@ -1,4 +1,3 @@
-import {work, study, tool, lang, arendi, free} from "/src/indexdb/data-cv";
 import {theme} from "/src/service/theme";
 import {html, css, LitElement} from 'lit';
 

@@ -3,7 +3,7 @@ import {DOMA, EVT, STORE} from "/src/service/env";
 import {theme} from "/src/service/theme";
 import {css, html, LitElement} from 'lit';
 import store from "../indexdb/store";
-
+import {Cache} from "/src/service/cache";
 
 customElements.define('content-tablet',
 
@@ -67,17 +67,19 @@ customElements.define('content-tablet',
         }
 
         async connectedCallback() {
-            console.log(" -- CONTENT-TABLET -- CONNECTE-CALLBACK")
             super.connectedCallback();
 
+            await Cache.ready();
+
             this.#store = await store(STORE.ITEM);
-            // this.#assets = await this.#store.query(groupTools)
+
+            this.requestUpdate();
         }
 
         async updated(changedProperties) {
             super.updated(changedProperties);
             console.log(" -- CONTENT-TABLET -- UPDATEID")
-            debugger
+
 
             if (!this.#store) return;
 
@@ -93,7 +95,8 @@ customElements.define('content-tablet',
             }
 
             if ([DOMA.TOOL].includes(this.domain) && !(this.tool)) {
-                if (this.#domainCurr !== this.domain) {
+                if (this.#domainCurr !== this.domain || this.#toolCurr) {
+                    this.#toolCurr = null;
                     this.#domainCurr = this.domain;
                     this.#assets = await this.#store.query(groupTools)
                     this.#viewCurr = this.#viewAvail.tool()
@@ -101,7 +104,7 @@ customElements.define('content-tablet',
                 }
             }
 
-            if ([DOMA.TOOL].includes(this.#domainCurr) && this.tool) {
+            if (this.domain === DOMA.TOOL && this.tool) {
                 this.#domainCurr = this.domain;
                 if (this.#toolCurr !== this.tool) {
                     this.#toolCurr = this.tool;
@@ -115,13 +118,13 @@ customElements.define('content-tablet',
 
 
         async _packProjects(entries) {
-            debugger
+
             const pack = []
             const codes = entries.map(a => a[0]).flat()
             for (const code of codes) {
                 pack.push(await this.#store.query(code))
             }
-            debugger
+
             return pack;
         }
 
@@ -157,7 +160,7 @@ customElements.define('content-tablet',
             // const view = this.domain !== DOMA.TOOL
             //     ? this.#view.project()
             //     : this.#view.tool()
-            // debugger
+            //
             // return view
         }
 

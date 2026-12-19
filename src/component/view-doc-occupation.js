@@ -1,4 +1,4 @@
-import {work, study, tool, lang, arendi, free} from "/src/indexdb/data-cv";
+import {Cache} from "/src/service/cache";
 import {html, css, LitElement} from 'lit';
 import {theme} from "../service/theme";
 
@@ -6,15 +6,23 @@ customElements.define('view-doc-occupation',
 
     class ViewDocOccupation extends LitElement {
 
-        static properties = {};
+        static properties = {
+            work: {state: true}
+        };
 
         constructor() {
             super();
+            this.work = [];
+        }
+
+        async connectedCallback() {
+            super.connectedCallback();
+            this.work = await Cache.get('DOCUMENT', 'work');
         }
 
         render = () => html`
 
-            ${work.map(({type, tasks}, i) => html`
+            ${this.work.map(({type, tasks}, i) => html`
                 <section>
                     <header>
                         <h3>${type.toUpperCase()}</h3>

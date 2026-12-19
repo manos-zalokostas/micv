@@ -20,7 +20,6 @@ import "/src/component/monitor-view-tool.js";
 import "/src/component/project-tool.js";
 import "/src/component/quote-intro.js";
 import "/src/component/timeline.js";
-import "/src/component/timeline_asset.js";
 
 import "/src/pages/page-content.js";
 import "/src/pages/page-introduction.js";
@@ -38,11 +37,12 @@ import "/src/component/view-doc-research.js"
 import "/src/component/view-doc-freelance.js"
 import "/src/component/view-doc-education.js"
 import "/src/component/view-doc-identity.js"
+import store from "./indexdb/store";
 
 import SWRegister from "/src/swr";
 
 // @TODO:: ENABLE / DISABLE SW FOR PROD / DEV
-// await SWRegister();
+await SWRegister();
 
 
 customElements.define('site-index',
@@ -50,7 +50,7 @@ customElements.define('site-index',
 
     class SiteIndex extends LitElement {
 
-        #route = Router
+        #route = Router();
 
         static properties = {
             active: {type: Number},
@@ -70,7 +70,35 @@ customElements.define('site-index',
             super.connectedCallback();
 
             await Seeder.init();
-            await Cache.init()
+            await Cache.init();
+
+            if (!this.#route) return;
+
+            const {type, id} = this.#route;
+
+            if (type === 'project') {
+
+                const items = await store('item');
+                const project = await items.query(id);
+
+                if (project) {
+                    await this.evtProjectSelect({
+                        detail: {id}
+                    });
+                }
+            }
+
+            if (type === 'tool') {
+
+                const items = await store('item');
+                const projects = await items.queryIndex('tools', id);
+
+                if (projects.length) {
+                    await this.evtToolSelect({
+                        detail: {tool: id}
+                    });
+                }
+            }
         }
 
         action(idx) {
@@ -128,7 +156,7 @@ customElements.define('site-index',
 
 
         render = () => {
-            if (this.#route()) return html`
+            if (this.#route?.type === 'document') return html`
                 <div id="document">
                     <page-document></page-document>
                 </div>
