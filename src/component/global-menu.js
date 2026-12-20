@@ -26,7 +26,8 @@ customElements.define('global-menu',
 
         action(idx) {
             this.activeElem = idx
-            if (PAGE.LAND === idx) window.location.href = "/"
+            if (PAGE.LAND === idx)
+                window.location.href = import.meta.env.BASE_URL
         }
 
         render = () => html`
