@@ -34,7 +34,10 @@ customElements.define('content-tablet',
                                     <small class="mi-txt-min pill ${o.domain.toLowerCase()}">${o.id}</small>
                                 </strong>
                                 <p>
-                                    <span>${o.description.substring(0, 200)}<em>&nbsp&nbsp;...more</em></span>
+                                    <span>
+                                        ${this.previewDescription(o.description)}
+                                        <em>...more</em>
+                                    </span>
                                 </p>
                             </a>
                         `)}
@@ -129,6 +132,18 @@ customElements.define('content-tablet',
         }
 
 
+        previewDescription(description) {
+            const doc = new DOMParser().parseFromString(
+                description, 'text/html'
+            );
+
+            return doc.body.textContent
+                .replace(/\s+/g, ' ')
+                .trim()
+                .substring(0, 200);
+        }
+
+
         chooseTool(evt) {
             this.tool = evt.target.id;
 
@@ -167,7 +182,7 @@ customElements.define('content-tablet',
                     display: block;
                     height: 100%;
                 }
-                
+
                 nav {
                     display: flex;
                     flex-wrap: wrap;
@@ -188,6 +203,8 @@ customElements.define('content-tablet',
                     background-color: rgba(0, 0, 0, .9);
                     background-size: 600px;
 
+                    
+                    
                     a {
                         display: flex;
                         flex-direction: column;
@@ -205,7 +222,7 @@ customElements.define('content-tablet',
                         background-repeat: no-repeat;
                         background-position: 150px;
                         //border: 4px solid #222;
-                        border: 4px solid #aaa;
+                        border: 1px solid #555;
 
                         &:hover {
                             border-color: inherit;
@@ -217,10 +234,9 @@ customElements.define('content-tablet',
 
                         &.mi-tool {
                             justify-content: flex-start;
-                            // font-size: 18px;
                             height: 175px;
                             background-size: 100%;
-
+                            
                             span {
                                 position: absolute;
                                 left: 5px;
@@ -265,6 +281,51 @@ customElements.define('content-tablet',
                         }
 
                     }
+
+                    @media (max-width: 768px) {
+                        align-content: flex-start;
+                        gap: 12px;
+                        padding: 15px 12px var(--navigation-clearance);
+
+                        a {
+                            box-sizing: border-box;
+                            width: 100%;
+                            height: 280px;
+                            margin: 0;
+                            //border-width: 2px;
+                            background-position: 150px;
+                            background-color: #303030;
+
+                            strong {
+                                width: 80%;
+                                font-size: 1.3rem;
+                            }
+
+                            p {
+                                font-size: .85rem;
+                            }
+
+                            &.mi-tool {
+                                width: calc(50% - 6px);
+                                height: 130px;
+                                background-position: 90px;
+
+                                h4 {
+                                    margin: 5px 0;
+                                    font-size: .8rem;
+                                }
+
+                                span {
+                                    width: 70px;
+                                    height: 70px;
+
+                                    img {
+                                        max-width: 54px;
+                                        max-height: 54px;
+                                    }
+                                }
+                            }
+                        }
                 }
 
             `

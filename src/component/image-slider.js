@@ -81,28 +81,42 @@ customElements.define('image-slider',
 
                     .placeholder {
                         position: fixed;
-                        //z-index: 150;
-                        right: 0;
-                        top: 0;
+                        inset: 0;
+                        z-index: 19;
+
                         display: none;
-                        flex-direction: column;
-                        justify-content: flex-start;
+                        flex-direction: column-reverse;
+                        justify-content: center;
                         align-items: center;
-                        gap: 50px;
-                        padding: 25px;
-                        width: 100vw;
-                        height: 100vh;
-                        background: rgba(0, 0, 0, .8);
+                        gap: 20px;
+
+                        box-sizing: border-box;
+                        padding: 20px 20px 10dvh;
+                        background: #15171b;
 
                         &.active {
                             display: flex;
                         }
 
+                        nav {
+                            display: flex;
+                            flex-shrink: 0;
+                            justify-content: center;
+                            gap: 20px;
+
+                            button {
+                                color: white;
+                            }
+                        }
+
                         img {
-                            width: initial;
-                            height: initial;
-                            max-height: 75vh;
-                            max-width: 75vw;
+                            width: auto;
+                            height: auto;
+                            max-width: 90vw;
+                            max-height: 70dvh;
+                            box-sizing: border-box;
+                            object-fit: contain;
+                            margin: 0;
                         }
                     }
 

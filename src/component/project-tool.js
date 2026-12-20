@@ -68,6 +68,12 @@ customElements.define('project-tool',
                 justify-content: flex-end;
                 gap: 2px;
 
+                @media (max-width: 768px) {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 4px;
+                }
+                
                 a {
                     border-radius: 2px;
                     background-color: white;

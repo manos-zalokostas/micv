@@ -146,15 +146,48 @@ customElements.define('monitor-view-tool',
                     gap: 15px;
                     padding: 30px 15px 15px;
 
+                    @media (max-width: 768px) {
+                        display: grid;
+                        grid-template-columns: repeat(4, minmax(0, 1fr));
+                        gap: 15px 10px;
+                        padding: 20px 12px;
+
+                        a {
+                            width: 100%;
+                            box-sizing: border-box;
+                            justify-content: center;
+                            padding: 0;
+
+                            span {
+                                width: 100%;
+                                max-width: 72px;
+                                height: auto;
+                                aspect-ratio: 1;
+                                box-sizing: border-box;
+                                padding: 6px;
+
+                                img {
+                                    max-width: 100%;
+                                    max-height: 100%;
+                                    object-fit: contain;
+                                }
+                            }
+                        }
+                    }
+                    
                     a {
                         display: flex;
                         justify-content: space-between;
                         font-size: large;
-                        font-family: var(--sgs-font)
+                        font-family: var(--sgs-font);
                         color: var(--color-tool);
                         padding: 6px;
-                        border-bottom: 1px solid #777;
+                        //border-bottom: 1px solid #777;
                         width: 20%;
+
+                        h4 {
+                            //color: white;
+                        }
 
                         &:hover {
                             text-decoration: underline;

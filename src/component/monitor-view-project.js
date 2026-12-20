@@ -34,10 +34,7 @@ customElements.define('monitor-view-project',
             this.#store = await store(STORE.ITEM);
 
             this.#entries = (await this.#store.query(groupProjects))
-                .filter(([id]) => id.startsWith('WK'))
-                .sort(([a], [b]) =>
-                    b.localeCompare(a, undefined, {numeric: true})
-                );
+                .filter(([id]) => id.startsWith('WK'));
 
             if (!this.#entries.length) return;
 

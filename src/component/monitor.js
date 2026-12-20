@@ -144,15 +144,21 @@ customElements.define('joi-monitor',
                     position: relative;
                     overflow: hidden;
                     font-family: var(--font);
-                    //border: 1px solid #999;
-                    //// font-size: large;
-                    //border-bottom: 4px solid black;
                     padding: 15px 5px 5px;
                     margin: auto;
                     height: 400px;
                     width: 96vw;
-                    //background-color: #444;
                     cursor: pointer;
+
+                    @media (max-width: 768px) {
+                        width: 100%;
+                        box-sizing: border-box;
+                        border: none;
+                        border-radius: 0;
+                        margin: 0;
+                        padding: 15px 0 0;
+                    }
+
 
                     header {
                         position: relative;

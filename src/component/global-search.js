@@ -163,10 +163,15 @@ customElements.define('global-search',
                         top: 65px;
                         right: 12px;
                         left: 12px;
+                        bottom: 12px;
 
                         display: none;
                         flex-wrap: wrap;
+                        justify-content: center;
+                        align-content: flex-start;
+                        overflow-y: auto;
 
+                        background: #444;
 
                         a {
                             display: flex;
@@ -226,6 +231,7 @@ customElements.define('global-search',
 
                 @media (max-width: 768px) {
                     section {
+                        
                         fieldset {
                             margin: 0;
                             min-height: 28px;
@@ -238,8 +244,30 @@ customElements.define('global-search',
                         &.active input {
                             width: 180px;
                         }
+
+                        nav {
+                            gap: 8px;
+                            padding: 8px;
+
+                            a {
+                                box-sizing: border-box;
+                                width: calc(50% - 4px);
+                                margin: 0;
+                                padding: 25px 8px 10px;
+                                gap: 8px;
+                                font-size: .75rem;
+
+                                img {
+                                    width: 40px;
+                                    height: 40px;
+                                    object-fit: contain;
+                                    flex-shrink: 0;
+                                }
+                            }
+                        }
                     }
-                }            `
+                }      
+            `
         ]
     }
 );

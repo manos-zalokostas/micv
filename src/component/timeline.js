@@ -1,3 +1,4 @@
+
 import {unsafeHTML} from "lit/directives/unsafe-html.js";
 import {html, css, LitElement} from 'lit';
 import {Cache} from "/src/service/cache";
@@ -8,80 +9,112 @@ import {EVT} from "/src/service/env";
 
 customElements.define('joi-timeline',
 
-
     class JoiTimeline extends LitElement {
 
         static properties = {
             activeWork: {type: String},
-            activeComment: {type: Boolean, default: false},
+            activeComment: {type: Boolean},
             assets: {state: true}
         };
 
         constructor() {
             super();
+
             this.assets = [];
+            this.activeComment = false;
         }
 
         async connectedCallback() {
             super.connectedCallback();
+
             this.assets = await Cache.get('TIMELINE');
         }
 
+        action(evt) {
+            this.activeComment = evt.target.checked;
+        }
 
-        action() {
-            this.activeComment = !this.activeComment;
+        selectProject(code) {
+            this.activeWork = code;
+
+            this.dispatchEvent(
+                new CustomEvent(EVT.MONITOR_CONTENT, {
+                    detail: {code},
+                    bubbles: true,
+                })
+            );
         }
 
         render = () => html`
 
-            <div>
+            <div class="timeline">
 
                 <fieldset>
-                    <label>comments</label>
-                    <input type="checkbox" @click="${this.action}"/>
+                    <label for="comments">comments</label>
+                    <input id="comments"
+                           type="checkbox"
+                           .checked="${this.activeComment}"
+                           @change="${this.action}"/>
                 </fieldset>
 
                 <article>
-                    <p>
+
+                    <div class="entries">
+
                         ${this.assets.map(
                                 ([year, title, info, codes]) => html`
 
-                                    <section>
+                                    <section
+                                            class="${codes?.length ? 'clickable' : ''}
+                                           ${codes?.includes(this.activeWork) ? 'selected' : ''}"
+                                            @click="${() => {
+                                                if (codes?.length) {
+                                                    this.selectProject(codes[0]);
+                                                }
+                                            }}">
 
                                         <header>
                                             <strong>${year}</strong>
+
                                             <p>
                                                 <em class="mi-txt-mid">${title}</em>
-                                                <small class="${this.activeComment ? 'active' : ''}">${info}</small>
+
+                                                <small class="${this.activeComment ? 'active' : ''}">
+                                                    ${info}
+                                                </small>
                                             </p>
                                         </header>
 
-                                        <div>
+                                        <div class="codes">
+
                                             ${codes && codes.map(code => html`
-                                                <button class="work ${code === this.activeWork ? 'active' : ''}"
-                                                        @click="${() => {
-                                                            this.activeWork = code;
-                                                            console.log(" -- TIMELINE CODE:: ", {code})
-                                                            this.dispatchEvent(
-                                                                    new CustomEvent(EVT.MONITOR_CONTENT, {
-                                                                        detail: {code},
-                                                                        bubbles: true,
-                                                                    }))
-                                                        }
-                                                        }">
+
+                                                <button
+                                                        class="work ${code === this.activeWork ? 'active' : ''}"
+                                                        @click="${evt => {
+                                                            evt.stopPropagation();
+                                                            this.selectProject(code);
+                                                        }}">
+
                                                     <strong>${code}</strong>
+
                                                     <span class="buttonico">
-                                                        ${unsafeHTML(SVGI.STAR({color: "#ccc"}))}
-                                                    </span>
+                                                    ${unsafeHTML(SVGI.STAR({color: "#ccc"}))}
+                                                </span>
+
                                                 </button>
+
                                             `)}
+
                                         </div>
 
                                     </section>
-                                `)}
-                    </p>
 
-            </div>
+                                `)}
+
+                    </div>
+
+                </article>
 
             </div>
         `;
@@ -89,7 +122,7 @@ customElements.define('joi-timeline',
         static styles = [
             theme,
             css`
-                div {
+                .timeline {
                     padding: 10px;
 
                     fieldset {
@@ -104,9 +137,8 @@ customElements.define('joi-timeline',
                         display: flex;
                         margin: auto;
 
-                        p {
+                        .entries {
                             font-family: var(--font);
-                            overflow: auto;
                             margin: auto;
                             width: 100%;
                         }
@@ -117,11 +149,22 @@ customElements.define('joi-timeline',
                             justify-content: space-between;
                             border-bottom: 1px solid #bbb;
 
-                            &:hover {
-                                //color: indianred;
-                                text-decoration: underline;
-                                background-color: #eee;
-                                border-color: #888;
+                            &.clickable {
+                                cursor: pointer;
+
+                                &:hover {
+                                    text-decoration: underline;
+                                    background-color: #eee;
+                                    border-color: #888;
+                                }
+
+                                &.selected {
+                                    background-color: #ddd;
+
+                                    header {
+                                        color: var(--color-work);
+                                    }
+                                }
                             }
 
                             header {
@@ -132,8 +175,13 @@ customElements.define('joi-timeline',
                                 padding: 10px;
 
                                 strong {
-                                    // font-size: 1.5em;
                                     width: 50px;
+                                    flex-shrink: 0;
+                                }
+
+                                p {
+                                    margin: auto;
+                                    width: 100%;
                                 }
 
                                 em {
@@ -141,7 +189,6 @@ customElements.define('joi-timeline',
                                 }
 
                                 small {
-                                    // font-size: initial;
                                     display: none;
 
                                     &.active {
@@ -149,6 +196,10 @@ customElements.define('joi-timeline',
                                         opacity: 1;
                                     }
                                 }
+                            }
+
+                            .codes {
+                                padding: 10px;
                             }
                         }
                     }

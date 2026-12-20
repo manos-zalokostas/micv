@@ -48,7 +48,7 @@ customElements.define('content-menu',
                                 && html`
                                     <aside>
                                         <img src="/micv/images/tech_logos/${this.activeTool}.jpg" alt="tech logo">
-                                        <small>${this.activeTool.replaceAll("_", " ")}</small>
+<!--                                        <small>${this.activeTool.replaceAll("_", " ")}</small>-->
                                     </aside>`
                         ) || ''}
                         <strong>${domain}</strong>

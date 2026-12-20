@@ -48,7 +48,7 @@ customElements.define('content-detail',
                             <sup class="mi-txt-min pill ${this.asset.domain.toLocaleLowerCase()}">${this.asset.domain}</sup>
                         </h3>
 
-                        <div class="nomob">
+                        <div>
                             <project-tool .entries="${this.asset.tools}"></project-tool>
                         </div>
 
@@ -99,7 +99,7 @@ customElements.define('content-detail',
 
                 main {
                     position: relative;
-                    z-index: 5;
+                    //z-index: 5;
                     display: flex;
                     justify-content: space-between;
                     align-items: flex-start;
@@ -122,6 +122,41 @@ customElements.define('content-detail',
 
                 footer {
                     background: dodgerblue;
+                }
+
+                @media (max-width: 768px) {
+                    header {
+                        flex-direction: column;
+                        gap: 10px;
+                        max-height: none;
+                        box-sizing: border-box;
+                        padding: 10px 15px;
+
+                        h3 {
+                            font-size: 1.3rem;
+                            text-align: center;
+                            margin: 0;
+                        }
+
+                        > div {
+                            width: 100%;
+                        }
+                    }
+
+                    main {
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        gap: 25px;
+                        line-height: 1.6;
+                        padding: 15px 15px var(--navigation-clearance);
+
+                        > * {
+                            flex: 0 0 auto;
+                            width: 100%;
+                            min-width: 0;
+                            box-sizing: border-box;
+                        }
+                    }
                 }
             `
 
