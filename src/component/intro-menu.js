@@ -32,7 +32,7 @@ customElements.define('intro-menu',
         }
 
         render = () => html`
-            <nav>
+            <nav class="secondary">
                 ${assets.map(
                         ([val, code, svg], i) => html`
                             <button
@@ -57,12 +57,6 @@ customElements.define('intro-menu',
             </nav>
         `;
 
-        static styles = [
-            theme,
-            css`
-                nav {
-                    text-align: center;
-                }
-            `]
+        static styles = [theme];
     }
 );

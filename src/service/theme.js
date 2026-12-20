@@ -3,7 +3,7 @@ import {css} from 'lit';
 export const theme = css`
 
     :host {
- 
+
         --font: sans-serif;
 
         --color-tool: orange;
@@ -12,6 +12,8 @@ export const theme = css`
         --color-generic: lightskyblue;
         --color-default: #888;
         --color-top: white;
+
+        --navigation-clearance: 110px;
 
 
         .mi-txt-h1 {
@@ -84,7 +86,18 @@ export const theme = css`
         border: none;
         background-color: transparent;
         cursor: pointer;
+        /* ... */
         padding: 4px 16px;
+
+        /* ... */
+        @media (max-width: 768px) {
+            padding: 8px;
+
+            &:is(button) {
+                min-height: 44px;
+            }
+        }
+        /* ... */
 
         span {
             display: block;
@@ -92,6 +105,8 @@ export const theme = css`
             border-radius: 30px;
             line-height: 0;
         }
+
+        /* ... */
 
         &:hover {
             //border-color: inherit;
@@ -176,6 +191,67 @@ export const theme = css`
         &.tool {
             background-color: var(--color-tool);
         }
+    }
+
+    /* ... */
+
+    nav.secondary {
+        position: fixed;
+        z-index: 15;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+
+        display: flex;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        box-sizing: border-box;
+        padding: 5px;
+        gap: 4px;
+
+        background: #15171b;
+        border: 1px solid #383838;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px #0005;
+
+        button {
+            flex: 1;
+            min-width: 85px;
+            min-height: 48px;
+            flex-direction: column-reverse;
+            gap: 6px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 15px;
+
+            strong {
+                font-size: .75rem;
+            }
+
+            &.active {
+                background-color: #353940;
+            }
+
+            &.work {
+                color: var(--color-work);
+            }
+
+            &.study {
+                color: var(--color-study);
+            }
+
+            &.tool {
+                color: var(--color-tool);
+            }
+
+            &.generic {
+                color: var(--color-generic);
+            }
+        }
+    }
+
+    .nomob {
+        /* ... */
     }
 
     .nomob {

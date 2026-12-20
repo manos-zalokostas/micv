@@ -157,17 +157,17 @@ customElements.define('content-tablet',
         render = (x, y, z) => {
             console.log(" -- CONTENT-TABLET -- RENDER INVOKED")
             return this.#viewCurr;
-            // const view = this.domain !== DOMA.TOOL
-            //     ? this.#view.project()
-            //     : this.#view.tool()
-            //
-            // return view
         }
 
 
         static styles = [
             theme,
             css`
+                :host {
+                    display: block;
+                    height: 100%;
+                }
+                
                 nav {
                     display: flex;
                     flex-wrap: wrap;
@@ -177,14 +177,16 @@ customElements.define('content-tablet',
                     position: relative;
                     z-index: 5;
                     font-family: Tahoma, Geneva, sans-serif;
-                    height: 90vh;
+
+                    height: 100%;
+                    box-sizing: border-box;
                     overflow: auto;
+                    padding: 20px 10px var(--navigation-clearance);
+
                     background-blend-mode: multiply;
                     background-position: 50%;
                     background-color: rgba(0, 0, 0, .9);
                     background-size: 600px;
-                    padding: 50px 10px;
-
 
                     a {
                         display: flex;

@@ -3,7 +3,7 @@ export default async () => {
 
     if (!'serviceWorker' in navigator) return;
     const HOST_PATH = "/micv/"
-    const FILE_SW = 'micv-sw.js'
+    const FILE_SW = 'sw.js'
     let sw;
 
     try {

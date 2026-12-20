@@ -75,12 +75,18 @@ customElements.define('content-detail',
         static styles = [
             theme,
             css`
+                :host {
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                }
 
                 header {
                     display: flex;
                     flex-wrap: wrap;
                     justify-content: space-around;
                     align-items: center;
+                    flex-shrink: 0;
                     font-family: var(--font);
                     width: 100%;
                     max-height: 175px;
@@ -98,12 +104,16 @@ customElements.define('content-detail',
                     justify-content: space-between;
                     align-items: flex-start;
                     gap: 50px;
+                    flex: 1;
+                    min-height: 0;
+                    box-sizing: border-box;
+
                     font-family: Verdana, Geneva, sans-serif;
                     text-align: left;
                     line-height: 2;
-                    padding: 25px;
-                    height: calc(100vh - 300px);
                     overflow: auto;
+                    padding: 25px 25px var(--navigation-clearance);
+
 
                     > * {
                         flex-basis: 50%;

@@ -30,8 +30,21 @@ customElements.define('monitor-view-project',
 
         async connectedCallback() {
             super.connectedCallback();
+
             this.#store = await store(STORE.ITEM);
-            this.#entries = await this.#store.query(groupProjects);
+
+            this.#entries = (await this.#store.query(groupProjects))
+                .filter(([id]) => id.startsWith('WK'))
+                .sort(([a], [b]) =>
+                    b.localeCompare(a, undefined, {numeric: true})
+                );
+
+            if (!this.#entries.length) return;
+
+            this.project = await this.#store.query(
+                this.#entries[this.activeIndex][0]
+            );
+
             this.loop();
         }
 
@@ -42,31 +55,37 @@ customElements.define('monitor-view-project',
 
 
         loop() {
-            this.timer = setInterval(async () => {
-                    this.project = await this.#store.queryAdvance(this.activeIndex);
-                    if (!this.project) this.activeIndex = 0;
-                    this.activeIndex++;
-                }, 5000
-            )
+            this.timer = setInterval(() => this.next(), 5000);
         }
 
         pause() {
-            clearInterval(this.timer)
-            this.activeIndex--;
+            clearInterval(this.timer);
         }
 
         async next() {
+            if (!this.#entries?.length) return;
+
             this.activeIndex++;
-            if (this.activeIndex > this.#entries.length - 1) this.activeIndex = 0;
-            // this.project = await this.#store.query(this.#entries[this.activeIndex][0])
-            this.project = await this.#store.queryAdvance(this.activeIndex);
+
+            if (this.activeIndex >= this.#entries.length)
+                this.activeIndex = 0;
+
+            this.project = await this.#store.query(
+                this.#entries[this.activeIndex][0]
+            );
         }
 
         async prev() {
+            if (!this.#entries?.length) return;
+
             this.activeIndex--;
-            if (this.activeIndex < 0) this.activeIndex = this.#entries.length - 1;
-            // this.project = await this.#store.query(this.#entries[this.activeIndex][0])
-            this.project = await this.#store.queryAdvance(this.activeIndex);
+
+            if (this.activeIndex < 0)
+                this.activeIndex = this.#entries.length - 1;
+
+            this.project = await this.#store.query(
+                this.#entries[this.activeIndex][0]
+            );
         }
 
         clear() {
@@ -140,13 +159,26 @@ customElements.define('monitor-view-project',
                     article {
                         max-width: 75%;
 
+                        h2, h4, p {
+                            position: relative;
+                            z-index: 1;
+                        }
+
+
                         img {
+                            z-index: 0;
+                            opacity: 0.15;
                             position: absolute;
                             right: 0;
                             top: 0;
-                            opacity: 0.3;
                             height: 100%;
                             width: 45vw;
+                            object-fit: cover;
+                            object-position: center;
+
+                            @media (max-width: 768px) {
+                                width: 100%;
+                            }
                         }
 
                         h2 {

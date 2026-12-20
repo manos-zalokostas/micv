@@ -18,10 +18,6 @@ customElements.define('page-introduction',
             this.activeContent = VIEW.LAND.INTRO
         }
 
-        // action(idx) {
-        //     this.active = idx;
-        // }
-
         evtIntroTransit(evt) {
             this.activeContent = evt.detail.code
         }
@@ -65,30 +61,37 @@ customElements.define('page-introduction',
 
         `;
 
-
         static styles = [
             theme,
             css`
 
-                article {
+                :host {
+                    display: block;
+                    height: 100%;
+                }
 
+                article {
                     display: flex;
                     flex-direction: column;
-                    justify-content: flex-start;
-                    gap: 25px;
-                    width: 100vw;
-                    height: 100vh;
+                    width: 100%;
+                    height: 100%;
+
+                    header {
+                        flex: 0 0 0;
+                    }
 
                     aside {
-                        height: 375px;
-                        margin: 10px 0 50px 0;
+                        flex: 0 0 375px;
+                        margin: 10px 0;
                     }
 
                     main {
-                        height: calc(100vh - 475px);
+                        flex: 1;
+                        min-height: 0;
+                        box-sizing: border-box;
                         overflow: auto;
+                        padding-bottom: var(--navigation-clearance);
                     }
-
                 }
             `]
     }

@@ -52,15 +52,16 @@ customElements.define('joi-monitor',
 
             const View = this.activeContent === MONIT.WORK
                 ? this.shadowRoot.querySelector("monitor-view-project")
-                : this.shadowRoot.querySelector("monitor-view-tool")
+                : this.shadowRoot.querySelector("monitor-view-tool");
 
+            if (!this.activePause) {
+                View.pause();
+                this.activePause = true;
+            }
 
-            if (MONIT.PREV === val) return View.prev()
+            if (MONIT.PREV === val) return View.prev();
 
-            if (MONIT.NEXT === val) return View.next()
-
-            View.pause()
-            this.activePause = !this.activePause;
+            if (MONIT.NEXT === val) return View.next();
         }
 
         async forceConent(code) {
@@ -99,9 +100,12 @@ customElements.define('joi-monitor',
                         ${assets.manual.map(
                                 ([name, val, svg]) => html`
                                     <button title="${name}"
+                                            aria-label="${name}"
                                             class="${val === MONIT.PAUS && this.activePause ? 'active' : ''}"
                                             @click="${() => this.controContent(val)}">
-                                        ${name}
+
+                                        <strong class="nomob">${name}</strong>
+
                                         <span class="buttonico">
                                             ${unsafeHTML(svg({color: "#999"}))}
                                         </span>
@@ -140,7 +144,7 @@ customElements.define('joi-monitor',
                     position: relative;
                     overflow: hidden;
                     font-family: var(--font);
-                    border: 1px solid #999;
+                    //border: 1px solid #999;
                     //// font-size: large;
                     //border-bottom: 4px solid black;
                     padding: 15px 5px 5px;

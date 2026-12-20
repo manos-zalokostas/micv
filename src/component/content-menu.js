@@ -40,7 +40,7 @@ customElements.define('content-menu',
 
 
         render = () => html`
-            <nav>
+            <nav class="secondary">
                 ${Object.values(DOMA).map((domain, i) => html`
                     <button class="mi-button ${domain.toLowerCase()} ${this.active === domain ? 'active' : ''} "
                             @click="${() => this.changeDomain(domain)}">
@@ -64,33 +64,37 @@ customElements.define('content-menu',
         static styles = [
             theme,
             css`
-                nav {
-                    text-align: center;
-
+                nav.secondary {
                     button {
-                        position: relative;
-
                         aside {
                             display: flex;
                             align-items: center;
-                            padding: 0 10px;
-                            border-radius: 30px;
-                            border: none;
+                            gap: 5px;
 
                             img {
                                 padding: 2px;
                                 width: 20px;
                                 height: 20px;
-                                margin: 0 5px;
                                 background-color: white;
+                                border-radius: 4px;
                             }
 
                             small {
-                                color: var(--color-tool)
+                                color: var(--color-tool);
+                                overflow-wrap: anywhere;
+                            }
+                        }
+
+                        @media (max-width: 768px) {
+                            aside {
+                                order: -1;
+                                flex-wrap: wrap;
+                                justify-content: center;
                             }
                         }
                     }
                 }
-            `]
+            `
+        ]
     }
 );

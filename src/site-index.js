@@ -171,8 +171,12 @@ customElements.define('site-index',
                             <div id="wrapper">
 
                                 <header class="noprint">
-                                    <global-menu></global-menu>
-                                    <global-search></global-search>
+                                    <strong class="brand">MiCV</strong>
+
+                                    <nav class="primary">
+                                        <global-menu></global-menu>
+                                        <global-search></global-search>
+                                    </nav>
                                 </header>
 
                                 <article>
@@ -214,31 +218,68 @@ customElements.define('site-index',
                     top: 0;
                     left: 0;
                     width: 100vw;
-                    height: 100vh;
+                    height: 100dvh;
                     overflow: hidden;
                     background: linear-gradient(180deg, black, transparent);
 
                     #wrapper {
-                        position: absolute;
-                        top: 0;
-                        left: 0;
+                        position: relative;
                         z-index: 1;
-                        width: 100vw;
-                        height: 100vh;
+                        display: flex;
+                        flex-direction: column;
+                        width: 100%;
+                        height: 100%;
+
 
                         header {
                             position: relative;
+                            z-index: 20;
                             display: flex;
+                            align-items: center;
                             justify-content: space-between;
-                            width: 95vw;
-                            padding: 10px 25px;
+                            flex-shrink: 0;
+                            box-sizing: border-box;
+                            width: 100%;
+                            padding: 10px 24px;
+                            background: #15171b;
+                            border-bottom: 1px solid #383838;
+
+                            .brand {
+                                color: white;
+                                font-size: 1.4rem;
+                                letter-spacing: 1px;
+                                font-family: var(--font);
+                            }
+
+                            .primary {
+                                display: flex;
+                                align-items: center;
+                                gap: 12px;
+                            }
+
+                            @media (max-width: 768px) {
+                                padding: 8px 12px;
+
+                                .primary {
+                                    gap: 6px;
+                                }
+                            }
                         }
 
                         article {
-                            position: absolute;
-                            left: 0;
-                            width: 100vw;
-                            height: 100vh;
+                            position: relative;
+                            flex: 1;
+                            min-height: 0;
+                            width: 100%;
+                            overflow: hidden;
+
+                            #introduction,
+                            #content,
+                            #credentials {
+                                width: 100%;
+                                height: 100%;
+                            }
+                        }
 
                             #introduction {
                                 top: 0;

@@ -93,7 +93,16 @@ customElements.define('global-search',
 
 
                 <fieldset class="top active">
-                    <span class="buttonico">
+                    <span class="buttonico"
+                          @click="${async evt => {
+                              evt.stopPropagation();
+                              this.visible = !this.visible;
+                
+                              if (this.visible) {
+                                  await this.updateComplete;
+                                  this.shadowRoot.querySelector('input').focus();
+                              }
+                          }}">
                         ${unsafeHTML(SVGI.SERC({color: "#ccc"}))}
                     </span>
                     <input type="text" placeholder="project or tool"
@@ -132,9 +141,8 @@ customElements.define('global-search',
             css`
 
                 section {
-                    position: absolute;
+                    position: relative;
                     z-index: 20;
-                    right: 0;
                     display: flex;
                     flex-direction: column;
                     align-items: flex-end;
@@ -151,13 +159,13 @@ customElements.define('global-search',
 
 
                     nav {
+                        position: fixed;
+                        top: 65px;
+                        right: 12px;
+                        left: 12px;
+
                         display: none;
                         flex-wrap: wrap;
-                        justify-content: space-evenly;
-                        align-items: flex-start;
-                        padding: 10px 5px 0;
-                        max-height: 90vh;
-                        overflow: auto;
 
 
                         a {
@@ -215,7 +223,23 @@ customElements.define('global-search',
                         }
                     }
                 }
-            `
+
+                @media (max-width: 768px) {
+                    section {
+                        fieldset {
+                            margin: 0;
+                            min-height: 28px;
+                        }
+
+                        &:not(.active) input {
+                            display: none;
+                        }
+
+                        &.active input {
+                            width: 180px;
+                        }
+                    }
+                }            `
         ]
     }
 );

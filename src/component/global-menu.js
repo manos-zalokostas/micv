@@ -46,7 +46,7 @@ customElements.define('global-menu',
                                             )
                                     )
                                 }}">
-                            <strong>${val}</strong>
+                            <strong class="nomob">${val}</strong>
                             <span class="buttonico">
                                 ${unsafeHTML(svg({color: "#ccc"}))}
                             </span>
@@ -62,7 +62,29 @@ customElements.define('global-menu',
             css`
                 nav {
                     display: flex;
-                    justify-content: space-between;
+
+                    div {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                    }
+
+                    button.top {
+                        border: none;
+                        border-radius: 6px;
+                        min-height: 44px;
+
+                        &.active {
+                            background-color: #353940;
+                            color: white;
+                        }
+                    }
+
+                    @media (max-width: 768px) {
+                        button.top {
+                            width: 44px;
+                        }
+                    }
                 }
             `
         ]

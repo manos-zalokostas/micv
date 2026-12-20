@@ -53,17 +53,12 @@ customElements.define('page-content',
 
             if (!evt.detail.transit) return nodeWrap.classList.remove(CSSCLASS_TRANSIT)
 
-            // --- THE SURGICAL REPLACEMENT ---
-            // OLD: const entry = itemById(evt.detail.entryId);
-            // NEW:
             const entry = await StoreItem.id(evt.detail.entryId);
-            // --- END REPLACEMENT ---
 
             nodeDetail.asset = entry;
             nodeWrap.classList.add(CSSCLASS_TRANSIT);
         }
 
-        // --- NO CHANGES to render or styles ---
         render = () => html`
             <article @tool-change=${this.evtToolChange}
                      @content-transit=${this.evtContentTransit}
@@ -84,26 +79,30 @@ customElements.define('page-content',
 
 
         static styles = css`
+            :host {
+                display: block;
+                height: 100%;
+            }
 
             article {
                 display: flex;
                 flex-direction: column;
-                justify-content: flex-start;
-                width: 100vw;
-                height: 100vh;
+                width: 100%;
+                height: 100%;
 
                 header {
-                    flex-basis: 100px;
+                    flex: 0 0 0;
                 }
 
                 main {
-                    flex-basis: calc(100vh - 100px);
+                    flex: 1;
+                    min-height: 0;
                     position: relative;
                     top: 0;
                     left: 0;
+                    display: flex;
                     width: 200%;
                     transition: all;
-
 
                     &.mi-transit-detail {
                         left: -100%;
@@ -111,12 +110,11 @@ customElements.define('page-content',
 
                     > div {
                         position: relative;
-                        float: left;
-                        padding: 50px 0;
-                        width: 50%;
-
+                        flex: 0 0 50%;
+                        min-width: 0;
+                        min-height: 0;
+                        height: 100%;
                     }
-
                 }
             }
         `
